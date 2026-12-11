@@ -116,10 +116,10 @@ async def to_code(config):
         cg.add(var.set_led_pin(led_pin))
         cg.add(var.set_led_blink_time(config[CONF_LED_BLINK_TIME].total_milliseconds))
 
- cg.add_library("SPI", None)
+    cg.add_library("SPI", None)
 
-cg.add_library(
-    "wM-Bus-drivers",
-    None,
-    "https://github.com/tetzie/wmbus-drivers#bc61fbfb06e5ffd2cc3ed540d222532a0dee9541",
-)
+    cg.add_library(
+        "wM-Bus-drivers",
+        None,
+        "https://github.com/tetzie/wmbus-drivers#bc61fbfb06e5ffd2cc3ed540d222532a0dee9541",
+    )
