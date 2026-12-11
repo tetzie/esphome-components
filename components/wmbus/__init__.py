@@ -118,8 +118,8 @@ async def to_code(config):
 
     cg.add_library("SPI", None)
 
-    cg.add_library(
+        cg.add_library(
         "wM-Bus-drivers",
         None,
-        "https://github.com/tetzie/wmbus-drivers#bc61fbfb06e5ffd2cc3ed540d222532a0dee9541",
+        "https://github.com/tetzie/wmbus-drivers#wmbus-v3-fixed",
     )
