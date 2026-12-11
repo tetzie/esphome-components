@@ -125,6 +125,12 @@ async def to_code(config):
     cg.add_library("SPI", None)
 
     cg.add_library(
+        "SmartRC-CC1101-Driver",
+        None,
+        "https://github.com/LSatan/SmartRC-CC1101-Driver-Lib.git#b8c6af4c7c2214cd77a4e9b2e2cb37b24b393605",
+    )
+
+    cg.add_library(
         "wM-Bus-drivers",
         None,
         "https://github.com/tetzie/wmbus-drivers#wmbus-v3-fixed",
