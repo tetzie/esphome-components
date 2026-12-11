@@ -107,18 +107,24 @@ async def to_code(config):
         cg.add(var.set_log_unknown())
 
     for conf in config.get(CONF_CLIENTS, []):
-        cg.add(var.add_client(conf[CONF_NAME],
-                              safe_ip(conf[CONF_IP_ADDRESS]), conf[CONF_PORT], conf[CONF_TRANSPORT],
-                              conf[CONF_FORMAT]))
+        cg.add(var.add_client(
+            conf[CONF_NAME],
+            safe_ip(conf[CONF_IP_ADDRESS]),
+            conf[CONF_PORT],
+            conf[CONF_TRANSPORT],
+            conf[CONF_FORMAT]
+        ))
 
     if CONF_LED_PIN in config:
         led_pin = await cg.gpio_pin_expression(config[CONF_LED_PIN])
         cg.add(var.set_led_pin(led_pin))
-        cg.add(var.set_led_blink_time(config[CONF_LED_BLINK_TIME].total_milliseconds))
+        cg.add(var.set_led_blink_time(
+            config[CONF_LED_BLINK_TIME].total_milliseconds
+        ))
 
     cg.add_library("SPI", None)
 
-        cg.add_library(
+    cg.add_library(
         "wM-Bus-drivers",
         None,
         "https://github.com/tetzie/wmbus-drivers#wmbus-v3-fixed",
